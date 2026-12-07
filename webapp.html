@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paint by Numbers</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #263238; background: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 560px); padding: 28px; background: white; border-radius: 18px; box-shadow: 0 12px 36px #26323818; }
+    h1 { margin: 0 0 8px; text-align: center; }
+    .intro, #status { text-align: center; color: #52616b; }
+    .palette { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .swatch { border: 2px solid transparent; border-radius: 10px; padding: 8px 12px; background: #f0f2f4; cursor: pointer; font: inherit; }
+    .swatch[aria-pressed="true"] { border-color: #263238; box-shadow: 0 0 0 2px white inset; }
+    .dot { display: inline-block; width: 17px; height: 17px; margin-right: 6px; border-radius: 50%; vertical-align: -3px; }
+    .tree-art { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+    .paint-region { cursor: pointer; }
+    .paint-region:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    .shape { fill: #fff; stroke: #475569; stroke-width: 3; stroke-linejoin: round; }
+    .ornament .shape { stroke-width: 2.5; }
+    .number { fill: #263238; font: bold 18px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .swatch:focus-visible, .reset:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    .reset { display: block; margin: 20px auto 0; padding: 10px 18px; border: 0; border-radius: 8px; background: #263238; color: white; font: inherit; cursor: pointer; }
+    .back { display: block; margin-top: 20px; color: #315c9b; text-align: center; }
+    @media (max-width: 420px) { main { padding: 20px 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Paint by Numbers</h1>
+    <p class="intro">Choose a color, then fill the matching parts of the tree.</p>
+    <div class="palette" role="group" aria-label="Choose a paint color">
+      <button class="swatch" type="button" data-color="1" aria-pressed="true"><span class="dot" style="background:#ffd166"></span>1 · Gold</button>
+      <button class="swatch" type="button" data-color="2" aria-pressed="false"><span class="dot" style="background:#4b9b68"></span>2 · Green</button>
+      <button class="swatch" type="button" data-color="3" aria-pressed="false"><span class="dot" style="background:#e85d5d"></span>3 · Red</button>
+      <button class="swatch" type="button" data-color="4" aria-pressed="false"><span class="dot" style="background:#9b6b43"></span>4 · Brown</button>
+    </div>
+    <svg class="tree-art" viewBox="0 0 400 440" role="group" aria-label="Numbered Christmas tree painting">
+      <g class="paint-region" data-number="1" role="button" tabindex="0" aria-label="Star, number 1">
+        <polygon class="shape" points="200,22 211,52 243,53 218,73 227,104 200,86 173,104 182,73 157,53 189,52" />
+        <text class="number" x="200" y="64">1</text>
+      </g>
+      <g class="paint-region" data-number="2" role="button" tabindex="0" aria-label="Top tree branches, number 2">
+        <polygon class="shape" points="200,90 120,192 280,192" />
+        <text class="number" x="200" y="158">2</text>
+      </g>
+      <g class="paint-region" data-number="2" role="button" tabindex="0" aria-label="Middle tree branches, number 2">
+        <polygon class="shape" points="120,192 65,300 335,300 280,192" />
+        <text class="number" x="200" y="263">2</text>
+      </g>
+      <g class="paint-region" data-number="2" role="button" tabindex="0" aria-label="Bottom tree branches, number 2">
+        <polygon class="shape" points="65,300 15,390 385,390 335,300" />
+        <text class="number" x="200" y="356">2</text>
+      </g>
+      <g class="paint-region" data-number="4" role="button" tabindex="0" aria-label="Tree trunk, number 4">
+        <rect class="shape" x="170" y="390" width="60" height="42" />
+        <text class="number" x="200" y="411">4</text>
+      </g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="166" cy="151" r="17" /><text class="number" x="166" y="151">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="234" cy="151" r="17" /><text class="number" x="234" y="151">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="126" cy="242" r="17" /><text class="number" x="126" y="242">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="200" cy="242" r="17" /><text class="number" x="200" y="242">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="274" cy="242" r="17" /><text class="number" x="274" y="242">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="83" cy="331" r="17" /><text class="number" x="83" y="331">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="200" cy="331" r="17" /><text class="number" x="200" y="331">3</text></g>
+      <g class="paint-region ornament" data-number="3" role="button" tabindex="0" aria-label="Tree ornament, number 3"><circle class="shape" cx="317" cy="331" r="17" /><text class="number" x="317" y="331">3</text></g>
+    </svg>
+    <p id="status" aria-live="polite">Select a color and paint the matching parts.</p>
+    <button class="reset" type="button">Start over</button>
+    <a class="back" href="scratch.html">Back to scratch page</a>
+    <a class="back" href="index.html">Back to Lindsey’s résumé</a>
+  </main>
+  <script>
+    const colors = { 1: '#ffd166', 2: '#4b9b68', 3: '#e85d5d', 4: '#9b6b43' };
+    let selected = '1';
+    const regions = [...document.querySelectorAll('.paint-region')];
+    const status = document.querySelector('#status');
+
+    document.querySelectorAll('.swatch').forEach((button) => {
+      button.addEventListener('click', () => {
+        selected = button.dataset.color;
+        document.querySelectorAll('.swatch').forEach((swatch) => swatch.setAttribute('aria-pressed', String(swatch === button)));
+      });
+    });
+
+    function paint(region) {
+      if (region.dataset.number !== selected) {
+        status.textContent = `That part needs color ${region.dataset.number}. Choose that color to fill it.`;
+        return;
+      }
+      if (region.dataset.painted) return;
+      region.querySelectorAll('.shape').forEach((shape) => shape.style.fill = colors[selected]);
+      region.querySelector('.number').style.display = 'none';
+      region.dataset.painted = 'true';
+      region.setAttribute('aria-label', `${region.getAttribute('aria-label').split(',')[0]}, painted`);
+      const painted = regions.filter((item) => item.dataset.painted).length;
+      status.textContent = painted === regions.length ? 'You finished the Christmas tree. Great job!' : `${painted} of ${regions.length} parts painted.`;
+    }
+
+    regions.forEach((region) => {
+      region.addEventListener('click', () => paint(region));
+      region.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          paint(region);
+        }
+      });
+    });
+
+    document.querySelector('.reset').addEventListener('click', () => {
+      regions.forEach((region) => {
+        delete region.dataset.painted;
+        region.querySelectorAll('.shape').forEach((shape) => shape.style.fill = '');
+        region.querySelector('.number').style.display = '';
+        region.setAttribute('aria-label', region.getAttribute('aria-label').replace(', painted', ''));
+      });
+      status.textContent = 'Select a color and paint the matching parts.';
+    });
+  </script>
+</body>
+</html>
